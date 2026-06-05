@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHOTBYNATZ — Sports & Action Photography</title>
+<meta name="description" content="shotbynatz — cinematic sports, action & athlete portrait photography. Farrell Lions and beyond. Booking open." />
+<meta name="theme-color" content="#5b0e1a" />
+
+<!-- Open Graph / social -->
+<meta property="og:title" content="SHOTBYNATZ — Sports & Action Photography" />
+<meta property="og:description" content="Cinematic sports, action & athlete portraits. The quiet storm. Book a shoot." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ===== Film grain + vignette overlays ===== -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ===== Custom cursor ===== -->
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"><span class="cursor-label"></span></div>
+
+<!-- ===== Preloader ===== -->
+<div class="preloader" id="preloader">
+  <div class="preloader__inner">
+    <svg class="preloader__logo" viewBox="0 0 100 100" aria-hidden="true">
+      <use href="#lion-logo"></use>
+    </svg>
+    <div class="preloader__word">SHOTBYNATZ</div>
+    <div class="preloader__bar"><span id="loadBar"></span></div>
+    <div class="preloader__count"><span id="loadCount">0</span>%</div>
+  </div>
+</div>
+
+<!-- ===== Nav ===== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__brand" data-cursor="link">
+    <svg class="nav__logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#lion-logo"></use></svg>
+    <span>SHOTBYNATZ</span>
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="#work" data-cursor="link">Work</a>
+    <a href="#featured" data-cursor="link">Featured</a>
+    <a href="#journal" data-cursor="link">Journal</a>
+    <a href="#about" data-cursor="link">About</a>
+    <a href="#book" class="nav__cta" data-cursor="link">Book</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg" data-parallax="0.25"></div>
+    <div class="hero__grid">
+      <span class="hero__kicker">Sports • Action • Athlete Portraits</span>
+      <h1 class="hero__title">
+        <span class="line"><span class="word">SHOT</span></span>
+        <span class="line"><span class="word">BY</span> <span class="word accent">NATZ</span></span>
+      </h1>
+      <p class="hero__sub">The quiet storm. Cinematic frames from the sideline to the spotlight — every athlete, every moment, every grind.</p>
+      <div class="hero__actions">
+        <a href="#work" class="btn btn--primary magnetic" data-cursor="view">View the Catalog</a>
+        <a href="https://instagram.com/shotbynatz" target="_blank" rel="noopener" class="btn btn--ghost magnetic" data-cursor="link">@shotbynatz ↗</a>
+      </div>
+    </div>
+    <div class="hero__scroll"><span>SCROLL</span><i></i></div>
+    <div class="hero__bignum">13</div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>FOOTBALL ✦ BASEBALL ✦ PORTRAITS ✦ FRIDAY NIGHTS ✦ FARRELL LIONS ✦ THE GRIND ✦ </span>
+      <span>FOOTBALL ✦ BASEBALL ✦ PORTRAITS ✦ FRIDAY NIGHTS ✦ FARRELL LIONS ✦ THE GRIND ✦ </span>
+    </div>
+  </div>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats reveal">
+    <div class="stat"><b data-count="427">0</b><span>Shoots Delivered</span></div>
+    <div class="stat"><b data-count="180">0</b><span>Athletes Featured</span></div>
+    <div class="stat"><b data-count="36">0</b><span>Game Days</span></div>
+    <div class="stat"><b data-count="100" data-suffix="K+">0</b><span>Frames Captured</span></div>
+  </section>
+
+  <!-- ===== WORK / GALLERY ===== -->
+  <section class="work" id="work">
+    <div class="section-head reveal">
+      <span class="section-head__kicker">01 — The Catalog</span>
+      <h2 class="section-head__title">Every <em>Frame</em>.</h2>
+      <p class="section-head__lead">The full body of work. Filter it, dive in, get lost in the grain.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter is-active" data-filter="all" data-cursor="link">All</button>
+      <button class="filter" data-filter="football" data-cursor="link">Football</button>
+      <button class="filter" data-filter="baseball" data-cursor="link">Baseball</button>
+      <button class="filter" data-filter="portrait" data-cursor="link">Portraits</button>
+      <button class="filter" data-filter="edit" data-cursor="link">Edits</button>
+    </div>
+
+    <div class="gallery" id="gallery"><!-- JS injected --></div>
+  </section>
+
+  <!-- ===== FEATURED ===== -->
+  <section class="featured" id="featured">
+    <div class="section-head reveal">
+      <span class="section-head__kicker">02 — Signature Pieces</span>
+      <h2 class="section-head__title">The <em>Spotlights</em>.</h2>
+    </div>
+
+    <article class="spotlight reveal" data-parallax-group>
+      <div class="spotlight__media" data-cursor="view">
+        <div class="spotlight__img" data-img="ghost" data-parallax="0.12"></div>
+        <span class="spotlight__tag">Shutdown Corner</span>
+      </div>
+      <div class="spotlight__body">
+        <span class="spotlight__no">/ 01</span>
+        <h3 class="spotlight__title">GHOST<span>.</span></h3>
+        <p>A balaclava, a blue sky, and a corner who disappears on the route. Pure pre-game menace, shot from below to make him a giant.</p>
+        <ul class="spotlight__meta"><li>Football</li><li>Game Day Edit</li><li>#13</li></ul>
+      </div>
+    </article>
+
+    <article class="spotlight spotlight--rev reveal" data-parallax-group>
+      <div class="spotlight__media" data-cursor="view">
+        <div class="spotlight__img" data-img="storm" data-parallax="0.12"></div>
+        <span class="spotlight__tag">Cover Story</span>
+      </div>
+      <div class="spotlight__body">
+        <span class="spotlight__no">/ 02</span>
+        <h3 class="spotlight__title">The Quiet Storm<span>.</span></h3>
+        <p>Inside the game of Farrell's #13. Knelt at the hash, warm-up light, the whole field behind him. The calm before everything breaks loose.</p>
+        <ul class="spotlight__meta"><li>Portrait</li><li>Editorial</li><li>Farrell</li></ul>
+      </div>
+    </article>
+
+    <article class="spotlight reveal" data-parallax-group>
+      <div class="spotlight__media" data-cursor="view">
+        <div class="spotlight__img" data-img="jikki" data-parallax="0.12"></div>
+        <span class="spotlight__tag">Player Card</span>
+      </div>
+      <div class="spotlight__body">
+        <span class="spotlight__no">/ 03</span>
+        <h3 class="spotlight__title">"JIKKI"<span>.</span></h3>
+        <p>Andrew Jichetti, #44, Monsignor Farrell baseball. The custom card treatment — clean type, team gold, a swagger you can frame on the wall.</p>
+        <ul class="spotlight__meta"><li>Baseball</li><li>Graphic</li><li>#44</li></ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===== JOURNAL / BLOG ===== -->
+  <section class="journal" id="journal">
+    <div class="section-head reveal">
+      <span class="section-head__kicker">03 — From the Notebook</span>
+      <h2 class="section-head__title">The <em>Journal</em>.</h2>
+      <p class="section-head__lead">How I shoot, how I edit, how I build the graphics. The process behind the frames.</p>
+    </div>
+    <div class="journal__grid reveal" id="journalGrid"><!-- JS injected --></div>
+    <div class="journal__more reveal">
+      <a href="blog.html" class="btn btn--ghost magnetic" data-cursor="link">Read the full Journal →</a>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="about__inner reveal">
+      <span class="section-head__kicker">04 — Behind the Lens</span>
+      <h2 class="about__title">I shoot the moments<br>the scoreboard <em>forgets</em>.</h2>
+      <p>shotbynatz is sports storytelling with a film soul. I live on the sideline — Friday night football, spring baseball diamonds, the deep-breath seconds before kickoff. The goal is simple: make every athlete look like the legend they're becoming.</p>
+      <p>Grain, grit, gold light. If you've got a team, a senior season, or a kid who deserves a card on the fridge, that's what this is for.</p>
+      <div class="about__signature">— Natz</div>
+    </div>
+    <div class="about__badges reveal">
+      <div class="badge">Game Day Coverage</div>
+      <div class="badge">Senior Portraits</div>
+      <div class="badge">Player Cards</div>
+      <div class="badge">Team Media Days</div>
+      <div class="badge">Cinematic Edits</div>
+      <div class="badge">Recruiting Reels</div>
+    </div>
+  </section>
+
+  <!-- ===== BOOK / CTA ===== -->
+  <section class="book" id="book">
+    <div class="book__inner reveal">
+      <h2 class="book__title">Let's make<br>you <em>iconic.</em></h2>
+      <p>Booking game days, portrait sessions, and custom edits now. Slide in and let's lock a date.</p>
+      <div class="book__actions">
+        <a href="https://instagram.com/shotbynatz" target="_blank" rel="noopener" class="btn btn--primary magnetic" data-cursor="link">DM on Instagram ↗</a>
+        <a href="mailto:whchockey14@gmail.com?subject=Booking%20—%20shotbynatz" class="btn btn--ghost magnetic" data-cursor="link">Email a Request</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__big">SHOTBYNATZ</div>
+  <div class="footer__row">
+    <span>© <span id="year"></span> shotbynatz</span>
+    <a href="https://instagram.com/shotbynatz" target="_blank" rel="noopener" data-cursor="link">Instagram</a>
+    <a href="blog.html" data-cursor="link">Journal</a>
+    <a href="studio.html" data-cursor="link">Studio</a>
+    <button class="footer__top" id="toTop" data-cursor="link">Back to top ↑</button>
+  </div>
+</footer>
+
+<!-- ===== Lightbox ===== -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Previous">‹</button>
+  <figure class="lightbox__stage">
+    <div class="lightbox__media" id="lbMedia"></div>
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<!-- ===== Shared SVG defs (lion logo) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="lion-logo" viewBox="0 0 100 100">
+      <path d="M20 78 L20 30 Q20 20 30 20 L50 20 Q44 30 50 38 Q58 30 70 32 Q84 34 82 48 Q80 58 70 56 Q74 64 70 72 L62 72 Q66 64 60 60 Q54 66 56 78 L46 78 L46 50 L36 50 L36 78 Z"
+        fill="currentColor"/>
+      <circle cx="72" cy="44" r="3" fill="#5b0e1a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

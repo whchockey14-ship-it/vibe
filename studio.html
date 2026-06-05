@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio — Manage Catalog · SHOTBYNATZ</title>
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<style>
+  :root{--maroon:#5b0e1a;--maroon-deep:#3d0810;--crimson:#8a1626;--gold:#d8a838;--gold-bright:#e9bf4d;--cream:#f3ead7;--ink:#140608;--paper:#0e0608;--grey:#b9a99a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--cream);font-family:'Archivo',system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:28px clamp(16px,4vw,48px) 80px}
+  a{color:var(--gold)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  h1{font-family:'Anton';font-size:clamp(2rem,6vw,3.4rem);text-transform:uppercase;letter-spacing:.02em}
+  h1 b{color:var(--gold)}
+  .sub{color:var(--grey);max-width:64ch;line-height:1.6;margin:6px 0 26px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px}
+  .step{border:1px solid rgba(216,168,56,.22);border-radius:10px;padding:18px}
+  .step b{color:var(--gold-bright);font-family:'Anton';font-size:1.1rem;letter-spacing:.04em}
+  .step p{color:var(--grey);font-size:.9rem;line-height:1.55;margin-top:8px}
+  .drop{border:2px dashed rgba(216,168,56,.5);border-radius:14px;padding:46px 20px;text-align:center;cursor:pointer;transition:.25s;background:rgba(138,22,38,.08)}
+  .drop:hover,.drop.over{background:rgba(216,168,56,.12);border-color:var(--gold)}
+  .drop b{font-family:'Anton';font-size:1.5rem;display:block;text-transform:uppercase}
+  .drop span{color:var(--grey);font-size:.9rem}
+  .bar{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 18px;align-items:center}
+  .btn{font-family:'Archivo';font-weight:700;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;border:0;border-radius:40px;padding:13px 24px;cursor:pointer;transition:.25s}
+  .btn--gold{background:var(--gold);color:var(--ink)}
+  .btn--gold:hover{box-shadow:0 8px 24px rgba(216,168,56,.4)}
+  .btn--ghost{background:transparent;color:var(--cream);border:1px solid rgba(243,234,215,.3)}
+  .btn--ghost:hover{background:var(--cream);color:var(--ink)}
+  .count{color:var(--grey);font-size:.85rem;margin-left:auto}
+  .items{display:grid;gap:12px}
+  .item{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;border:1px solid rgba(216,168,56,.18);border-radius:10px;padding:12px;background:rgba(20,6,8,.5)}
+  .item__thumb{width:84px;height:84px;border-radius:8px;object-fit:cover;background:linear-gradient(140deg,var(--crimson),var(--maroon-deep));display:flex;align-items:center;justify-content:center;font-family:'Anton';color:rgba(243,234,215,.4);font-size:.7rem;text-align:center;overflow:hidden}
+  .item__thumb img{width:100%;height:100%;object-fit:cover}
+  .fields{display:grid;grid-template-columns:2fr 1fr 1fr 80px;gap:8px}
+  @media(max-width:760px){.fields{grid-template-columns:1fr 1fr}.item{grid-template-columns:64px 1fr}.item__thumb{width:64px;height:64px}.actions{grid-column:1/-1;justify-content:flex-end;display:flex}}
+  label{display:block}
+  label small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:3px}
+  input,select{width:100%;background:var(--paper);border:1px solid rgba(243,234,215,.18);color:var(--cream);border-radius:7px;padding:9px 10px;font:inherit;font-size:.85rem}
+  input:focus,select:focus{outline:none;border-color:var(--gold)}
+  .actions{display:flex;flex-direction:column;gap:6px}
+  .mini{background:rgba(243,234,215,.08);border:1px solid rgba(243,234,215,.18);color:var(--cream);border-radius:6px;width:32px;height:28px;cursor:pointer;font-size:.9rem}
+  .mini:hover{background:var(--gold);color:var(--ink)}
+  .src{font-size:.68rem;color:var(--grey);margin-top:4px;word-break:break-all}
+  .out{margin-top:30px}
+  .out h2{font-family:'Anton';text-transform:uppercase;font-size:1.4rem;margin-bottom:10px}
+  textarea{width:100%;min-height:200px;background:#0a0405;border:1px solid rgba(216,168,56,.25);color:var(--gold-bright);border-radius:10px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;line-height:1.5;resize:vertical}
+  .note{background:rgba(216,168,56,.1);border:1px solid rgba(216,168,56,.3);border-radius:10px;padding:16px 18px;margin:22px 0;color:#e6dcc9;font-size:.9rem;line-height:1.6}
+  .note b{color:var(--gold)}
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>The <b>Studio</b></h1>
+    <a href="index.html">← back to site</a>
+  </div>
+  <p class="sub">Add new work straight from your Lightroom exports — no code. Drop your photos, give each one a title and a category, then export <code>catalog.json</code>. The gallery on the site reads that file automatically.</p>
+
+  <div class="steps">
+    <div class="step"><b>1 · Export</b><p>In Lightroom, export your edits as JPEGs (long edge ~2000px is plenty for web).</p></div>
+    <div class="step"><b>2 · Drop</b><p>Drag those JPEGs into the box below. Title and tag each shot, pick a category.</p></div>
+    <div class="step"><b>3 · Publish</b><p>Copy the same image files into <code>assets/img/</code>, download the JSON into that folder, and commit. Done.</p></div>
+  </div>
+
+  <div class="drop" id="drop">
+    <b>Drop Lightroom exports here</b>
+    <span>or click to browse — JPG / PNG / WEBP</span>
+    <input type="file" id="file" accept="image/*" multiple hidden />
+  </div>
+
+  <div class="bar">
+    <button class="btn btn--ghost" id="load">Load current catalog</button>
+    <button class="btn btn--ghost" id="clear">Clear all</button>
+    <span class="count" id="count">0 items</span>
+  </div>
+
+  <div class="items" id="items"></div>
+
+  <div class="note">
+    <b>Two files travel together.</b> The JSON only stores filenames. For a photo to actually show on the live site, its image file must sit in <code>assets/img/</code> with the exact same name shown under each item. Drop the photos here to set names, copy those same files into <code>assets/img/</code>, then publish the JSON.
+  </div>
+
+  <div class="out">
+    <h2>catalog.json</h2>
+    <div class="bar" style="margin-top:0">
+      <button class="btn btn--gold" id="download">⬇ Download catalog.json</button>
+      <button class="btn btn--ghost" id="copy">Copy to clipboard</button>
+    </div>
+    <textarea id="json" spellcheck="false" readonly></textarea>
+  </div>
+
+<script>
+(() => {
+  const $=(s)=>document.querySelector(s);
+  const CATS=['football','baseball','portrait','edit'];
+  let items=[];
+
+  const drop=$('#drop'), file=$('#file'), itemsEl=$('#items'), jsonEl=$('#json'), countEl=$('#count');
+
+  drop.addEventListener('click',()=>file.click());
+  ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+  drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+  file.addEventListener('change',e=>addFiles(e.target.files));
+
+  function slugName(name){
+    return name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.'+(name.split('.').pop().toLowerCase());
+  }
+  function titleFrom(name){
+    return name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  }
+  function guessCat(name){
+    const n=name.toLowerCase();
+    if(/base|bat|pitch|diamond|dugout|jikki/.test(n))return'baseball';
+    if(/portrait|senior|walk|captain|grind/.test(n))return'portrait';
+    if(/edit|graphic|card|cover|hour/.test(n))return'edit';
+    return'football';
+  }
+  function addFiles(list){
+    [...list].filter(f=>f.type.startsWith('image/')).forEach(f=>{
+      const fname=slugName(f.name);
+      items.push({src:'assets/img/'+fname, title:titleFrom(f.name), cat:guessCat(f.name), tag:'New', h:380, _url:URL.createObjectURL(f)});
+    });
+    render();
+  }
+
+  function render(){
+    countEl.textContent=items.length+' item'+(items.length===1?'':'s');
+    itemsEl.innerHTML='';
+    items.forEach((it,i)=>{
+      const row=document.createElement('div'); row.className='item';
+      row.innerHTML=`
+        <div class="item__thumb">${it._url?`<img src="${it._url}">`:'NO<br>PREVIEW'}</div>
+        <div>
+          <div class="fields">
+            <label><small>Title</small><input data-k="title" data-i="${i}" value="${esc(it.title)}"></label>
+            <label><small>Category</small><select data-k="cat" data-i="${i}">${CATS.map(c=>`<option ${c===it.cat?'selected':''}>${c}</option>`).join('')}</select></label>
+            <label><small>Tag</small><input data-k="tag" data-i="${i}" value="${esc(it.tag)}"></label>
+            <label><small>Height</small><input data-k="h" data-i="${i}" type="number" value="${it.h}"></label>
+          </div>
+          <div class="src">src: ${esc(it.src)}</div>
+        </div>
+        <div class="actions">
+          <button class="mini" data-up="${i}" title="Move up">↑</button>
+          <button class="mini" data-down="${i}" title="Move down">↓</button>
+          <button class="mini" data-del="${i}" title="Remove">✕</button>
+        </div>`;
+      itemsEl.appendChild(row);
+    });
+    syncJSON();
+  }
+  function esc(s){return String(s).replace(/"/g,'&quot;');}
+
+  itemsEl.addEventListener('input',e=>{
+    const t=e.target; if(t.dataset.i===undefined)return;
+    const it=items[+t.dataset.i], k=t.dataset.k;
+    it[k]= k==='h'? (parseInt(t.value)||380) : t.value;
+    syncJSON();
+  });
+  itemsEl.addEventListener('click',e=>{
+    const t=e.target;
+    if(t.dataset.del!==undefined){items.splice(+t.dataset.del,1);render();}
+    else if(t.dataset.up!==undefined){const i=+t.dataset.up;if(i>0){[items[i-1],items[i]]=[items[i],items[i-1]];render();}}
+    else if(t.dataset.down!==undefined){const i=+t.dataset.down;if(i<items.length-1){[items[i+1],items[i]]=[items[i],items[i+1]];render();}}
+  });
+
+  function syncJSON(){
+    const clean=items.map(({src,cat,title,tag,h})=>({src,cat,title,tag,h}));
+    jsonEl.value=JSON.stringify(clean,null,2);
+  }
+
+  $('#download').addEventListener('click',()=>{
+    const blob=new Blob([jsonEl.value],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='catalog.json';a.click();
+  });
+  $('#copy').addEventListener('click',()=>{navigator.clipboard.writeText(jsonEl.value).then(()=>{
+    const b=$('#copy');b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy to clipboard',1400);});});
+  $('#clear').addEventListener('click',()=>{if(confirm('Clear all items?')){items=[];render();}});
+  $('#load').addEventListener('click',()=>{
+    fetch('assets/img/catalog.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(d=>{
+      if(Array.isArray(d)){items=d.map(o=>({...o,_url:null}));render();}
+    }).catch(()=>alert('No catalog.json found yet — add some photos to create one.'));
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

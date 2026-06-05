@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "what-i-do",
+    "title": "What I Actually Do: Pictures + Graphics",
+    "date": "2026-06-01",
+    "tag": "Studio",
+    "excerpt": "shotbynatz is two crafts in one: I shoot the game, then I build the graphic. Here's how the two halves feed each other.",
+    "cover": "assets/img/quiet-storm.jpg",
+    "body": [
+      "People see the final post and think it's one thing. It's really two. First I'm on the field with a camera — reading the play, finding the light, hunting the one frame that says everything. Then I'm at the desk turning that frame into a graphic that stops the scroll.",
+      "The photography is about presence. I shoot low to make athletes look like giants, I wait for the warm-up light, and I keep the shutter going through the boring moments because that's where the real ones hide — the deep breath before kickoff, the walk back to the huddle, the quiet right before the storm.",
+      "The graphic is about identity. Team colors, bold type, a little grain and grit. A player card people want to print and put on the fridge. That's the goal every single time: make the athlete look like the legend they're becoming."
+    ]
+  },
+  {
+    "slug": "the-graphic-process",
+    "title": "Building a Player Graphic, Start to Finish",
+    "date": "2026-05-18",
+    "tag": "Graphics",
+    "excerpt": "From a RAW export to a finished card — type, color, grain, and the small details that make a graphic feel premium.",
+    "cover": "assets/img/jikki.jpg",
+    "body": [
+      "Every graphic starts with the cutout. Clean edges matter more than anything — a sloppy mask kills the whole piece. I pull the athlete off the background, drop them onto the team's colors, and build the world around them.",
+      "Type does the heavy lifting. A big condensed display face for the name, a tight uppercase label for the position and number. I let the name run huge and slightly off the edge so it feels like a magazine cover, not a template.",
+      "Then it's texture: a touch of grain, a subtle vignette, a gold accent line to tie it to the brand. The last 10% — the shadows, the spacing, the one extra detail shot in the corner — is what separates a graphic that looks made by software from one that looks made by a person."
+    ]
+  },
+  {
+    "slug": "shooting-friday-nights",
+    "title": "Shooting Friday Night Football",
+    "date": "2026-05-02",
+    "tag": "Photography",
+    "excerpt": "Bad light, fast action, one shot. How I cover a game and come back with frames worth keeping.",
+    "cover": "assets/img/ghost.jpg",
+    "body": [
+      "Friday nights are brutal to shoot. The light is gone, the action is fast, and you get one chance at every play. I shoot wide open, push the ISO, and accept the grain — because the grain is part of the look anyway.",
+      "I shoot the sideline as much as the field. The reactions, the captain pacing, the kid taping his wrists. Those frames tell the story the scoreboard forgets.",
+      "And I always get the pre-game. Helmets on, breath in the air, the team walking out of the tunnel. That's where the heroes are made — and the best portraits hide."
+    ]
+  },
+  {
+    "slug": "add-from-lightroom",
+    "title": "How New Work Gets Here (My Lightroom Flow)",
+    "date": "2026-04-20",
+    "tag": "Behind the Scenes",
+    "excerpt": "The pipeline from a Lightroom edit to a live post on this site — drag, drop, publish.",
+    "cover": "assets/img/gold-hour.jpg",
+    "body": [
+      "Once an edit is finished in Lightroom, I export full-quality JPEGs and drop them straight into the site's Studio page. It reads the files, lets me title and tag each one, and rebuilds the catalog automatically.",
+      "No code, no waiting. Export, drop, publish. That's the whole point — the camera and the desk should be the hard part, not the website.",
+      "If you're reading this and you want your season covered, that's the same pipeline your photos go through. Fast turnaround, clean delivery, frames you'll actually want to share."
+    ]
+  }
+]
