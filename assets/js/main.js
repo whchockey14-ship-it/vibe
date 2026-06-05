@@ -293,7 +293,7 @@
      SPOTLIGHT bg images (swap placeholders for real photos
      if present in assets/img/)
   --------------------------------------------------------- */
-  const spotMap = { ghost:'assets/img/ghost.jpg', storm:'assets/img/quiet-storm.jpg', jikki:'assets/img/jikki.jpg' };
+  const spotMap = { ghost:'assets/img/DSCF9109.jpg', storm:'assets/img/DSCF9067.jpg', jikki:'assets/img/IMG_1888.jpg' };
   $$('.spotlight__img[data-img]').forEach(el => {
     const url = spotMap[el.dataset.img]; if (!url) return;
     const test = new Image();
