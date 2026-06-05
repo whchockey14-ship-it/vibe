@@ -16,13 +16,14 @@ const path = require('path');
 const IMG_DIR = path.join(__dirname, '..', 'assets', 'img');
 const OUT = path.join(IMG_DIR, 'catalog.json');
 const EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif']);
-const CATS = ['football', 'baseball', 'portrait', 'edit'];
+const CATS = ['football', 'lacrosse', 'baseball', 'portrait', 'edit'];
 
 const titleFrom = (f) =>
   f.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
 function guessCat(name) {
   const n = name.toLowerCase();
+  if (/lacrosse|lax|faceoff|midfield|crosse|huddle/.test(n)) return 'lacrosse';
   if (/base|bat|pitch|diamond|dugout|jikki|inning/.test(n)) return 'baseball';
   if (/portrait|senior|walk|captain|grind|tunnel/.test(n)) return 'portrait';
   if (/edit|graphic|card|cover|hour|storm/.test(n)) return 'edit';
